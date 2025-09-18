@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enhanced Dictionary Pro</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <h1 class="app-title">Enhanced Dictionary Pro</h1>
+                    <div class="header-controls">
+                        <button id="themeToggle" class="btn btn--outline btn--sm">
+                            <span id="themeIcon">🌙</span>
+                        </button>
+                    </div>
+                </div>
+                <div class="search-container">
+                    <div class="search-wrapper">
+                        <input 
+                            type="text" 
+                            id="searchInput" 
+                            class="search-input" 
+                            placeholder="Search for any word..."
+                            autocomplete="off"
+                        >
+                        <button id="searchBtn" class="search-btn">
+                            <span>🔍</span>
+                        </button>
+                    </div>
+                    <div id="suggestions" class="suggestions hidden"></div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="nav-tabs">
+            <div class="container">
+                <div class="tabs-wrapper">
+                    <button class="tab-btn active" data-tab="definitions">Definitions</button>
+                    <button class="tab-btn" data-tab="pronunciations">Pronunciations</button>
+                    <button class="tab-btn" data-tab="wikipedia">Wikipedia</button>
+                    <button class="tab-btn" data-tab="etymology">Etymology</button>
+                    <button class="tab-btn" data-tab="favorites">Favorites</button>
+                    <button class="tab-btn" data-tab="statistics">Statistics</button>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="container">
+                <div class="content-layout">
+                    <!-- Primary Content Area -->
+                    <div class="content-primary">
+                        <!-- Welcome/Empty State -->
+                        <div id="welcomeState" class="welcome-state">
+                            <div class="welcome-content">
+                                <h2>Welcome to Enhanced Dictionary Pro</h2>
+                                <p>Search for any word to get comprehensive definitions, pronunciations, etymology, and Wikipedia information.</p>
+                                <div class="suggested-words">
+                                    <h3>Try searching for:</h3>
+                                    <div class="word-chips">
+                                        <button class="word-chip" data-word="serendipity">serendipity</button>
+                                        <button class="word-chip" data-word="algorithm">algorithm</button>
+                                        <button class="word-chip" data-word="metamorphosis">metamorphosis</button>
+                                        <button class="word-chip" data-word="ubiquitous">ubiquitous</button>
+                                        <button class="word-chip" data-word="paradigm">paradigm</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Loading State -->
+                        <div id="loadingState" class="loading-state hidden">
+                            <div class="loading-spinner"></div>
+                            <p>Searching...</p>
+                        </div>
+
+                        <!-- Error State -->
+                        <div id="errorState" class="error-state hidden">
+                            <div class="error-content">
+                                <h3>Word not found</h3>
+                                <p>The word you searched for is not in our dictionary. Try checking the spelling or search for a different word.</p>
+                            </div>
+                        </div>
+
+                        <!-- Tab Content Areas -->
+                        <div id="tabContent" class="tab-content hidden">
+                            <!-- Definitions Tab -->
+                            <div id="definitionsTab" class="tab-panel active">
+                                <div class="word-header">
+                                    <div class="word-title-section">
+                                        <h1 id="wordTitle" class="word-title"></h1>
+                                        <button id="favoriteBtn" class="favorite-btn" title="Add to favorites">
+                                            <span class="favorite-icon">⭐</span>
+                                        </button>
+                                    </div>
+                                    <div class="word-meta">
+                                        <span id="wordDifficulty" class="status"></span>
+                                        <span id="wordFrequency" class="status"></span>
+                                        <span id="wordCategory" class="status"></span>
+                                    </div>
+                                </div>
+                                <div id="definitionsContent" class="definitions-content"></div>
+                            </div>
+
+                            <!-- Pronunciations Tab -->
+                            <div id="pronunciationsTab" class="tab-panel hidden">
+                                <div class="pronunciation-content">
+                                    <h2>Pronunciation</h2>
+                                    <div id="pronunciationDetails" class="pronunciation-details"></div>
+                                </div>
+                            </div>
+
+                            <!-- Wikipedia Tab -->
+                            <div id="wikipediaTab" class="tab-panel hidden">
+                                <div class="wikipedia-content">
+                                    <h2>Wikipedia Information</h2>
+                                    <div id="wikipediaDetails" class="wikipedia-details"></div>
+                                </div>
+                            </div>
+
+                            <!-- Etymology Tab -->
+                            <div id="etymologyTab" class="tab-panel hidden">
+                                <div class="etymology-content">
+                                    <h2>Etymology</h2>
+                                    <div id="etymologyDetails" class="etymology-details"></div>
+                                </div>
+                            </div>
+
+                            <!-- Favorites Tab -->
+                            <div id="favoritesTab" class="tab-panel hidden">
+                                <div class="favorites-content">
+                                    <h2>Your Favorite Words</h2>
+                                    <div id="favoritesList" class="favorites-list"></div>
+                                </div>
+                            </div>
+
+                            <!-- Statistics Tab -->
+                            <div id="statisticsTab" class="tab-panel hidden">
+                                <div class="statistics-content">
+                                    <h2>Usage Statistics</h2>
+                                    <div id="statisticsDetails" class="statistics-details"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <aside class="content-sidebar">
+                        <div class="sidebar-section">
+                            <h3>Quick Access</h3>
+                            <div id="recentSearches" class="recent-searches">
+                                <p class="sidebar-empty">No recent searches</p>
+                            </div>
+                        </div>
+                        <div class="sidebar-section">
+                            <h3>Dictionary Stats</h3>
+                            <div class="stats-summary">
+                                <div class="stat-item">
+                                    <span class="stat-label">Total Searches:</span>
+                                    <span id="totalSearches" class="stat-value">0</span>
+                                </div>
+                                <div class="stat-item">
+                                    <span class="stat-label">Favorites:</span>
+                                    <span id="totalFavorites" class="stat-value">0</span>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <div class="container">
+                <div class="footer-content">
+                    <div class="footer-info">
+                        <p>&copy; 2025 Enhanced Dictionary Pro - Professional Dictionary Application</p>
+                    </div>
+                    <div class="footer-stats">
+                        <span>Session: <span id="sessionTime">0:00</span></span>
+                    </div>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
